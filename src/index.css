@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #eadcc6;
+    color: #3a2618;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #eadcc6;
+    color: #3a2618;
+    min-height: 100dvh;
+  }
+}
+
+/* Warm multi-layer watercolor parchment background matching the video */
+.parchment-canvas {
+  background-color: #efe3d0;
+  background-image:
+    radial-gradient(ellipse 75% 58% at 50% 42%, rgba(252, 247, 238, 0.88) 0%, rgba(244, 234, 217, 0.45) 55%, rgba(214, 190, 156, 0.32) 100%),
+    radial-gradient(circle at 0% 0%, rgba(196, 162, 118, 0.36) 0%, rgba(196, 162, 118, 0) 42%),
+    radial-gradient(circle at 100% 0%, rgba(194, 158, 112, 0.32) 0%, rgba(194, 158, 112, 0) 40%),
+    radial-gradient(circle at 0% 100%, rgba(186, 150, 106, 0.34) 0%, rgba(186, 150, 106, 0) 44%),
+    radial-gradient(circle at 100% 100%, rgba(192, 156, 112, 0.34) 0%, rgba(192, 156, 112, 0) 42%);
+}
+
+/* Subtle section-level warm watercolor bloom for organic page transitions */
+.section-wash-left {
+  background: radial-gradient(ellipse 52% 48% at 6% 24%,
+      rgba(196, 160, 116, 0.24) 0%,
+      rgba(218, 190, 150, 0.08) 55%,
+      rgba(239, 227, 208, 0) 100%);
+}
+
+.section-wash-right {
+  background: radial-gradient(ellipse 48% 45% at 94% 68%,
+      rgba(196, 160, 116, 0.22) 0%,
+      rgba(218, 190, 150, 0.07) 55%,
+      rgba(239, 227, 208, 0) 100%);
+}
+
+/* Seamless full-page cold-press watercolor paper grain */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 280 280' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+/* Soft golden divine aura behind hands meeting */
+.divine-aura {
+  background: radial-gradient(circle at 50% 50%,
+      rgba(255, 236, 180, 0.85) 0%,
+      rgba(226, 189, 108, 0.42) 34%,
+      rgba(184, 146, 70, 0.14) 60%,
+      rgba(239, 227, 208, 0) 80%);
+  filter: blur(22px);
+}
+
+/* Rich antique brown & mahogany script text matching reference Page 2 */
+.script-ink {
+  color: #4d1f14;
+  text-shadow: 0 1px 0 rgba(255, 248, 232, 0.45);
+}
+
+.script-maroon {
+  color: #5c1d1b;
+  text-shadow: 0 1px 0 rgba(255, 248, 232, 0.55);
+}
+
+/* Soft warm watercolor parchment blooms specifically mirroring Page 2 reference */
+.hero-watercolor-wash {
+  background:
+    radial-gradient(ellipse 52% 42% at 6% 14%, rgba(190, 148, 98, 0.34) 0%, rgba(212, 178, 134, 0.14) 48%, rgba(239, 227, 208, 0) 80%),
+    radial-gradient(ellipse 46% 38% at 96% 18%, rgba(186, 146, 98, 0.28) 0%, rgba(212, 178, 134, 0.1) 52%, rgba(239, 227, 208, 0) 82%),
+    radial-gradient(ellipse 68% 48% at 50% 42%, rgba(253, 248, 238, 0.6) 0%, rgba(244, 233, 214, 0.18) 58%, rgba(239, 227, 208, 0) 100%),
+    radial-gradient(ellipse 46% 36% at 10% 82%, rgba(184, 144, 98, 0.24) 0%, rgba(239, 227, 208, 0) 76%),
+    radial-gradient(ellipse 44% 34% at 92% 76%, rgba(182, 142, 96, 0.22) 0%, rgba(239, 227, 208, 0) 78%);
+}
+
+/* Hanging pendulum pivot */
+.hanging-pivot {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Soft top & side edge feather mask for Page 2 flush bottom hands */
+.hands-top-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
+}
+
+/* Soft watercolor vignette mask for edges of close-up hands on very wide screens */
+.hands-wide-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 100%);
+}
+
+/* Pill outline buttons matching Pages 4, 5 & 6 */
+.pill-outline {
+  border: 1px solid rgba(112, 82, 54, 0.48);
+  background: rgba(247, 240, 228, 0.68);
+  color: #3a2618;
+  backdrop-filter: blur(4px);
+  transition: all 240ms ease;
+}
+
+.pill-outline:hover {
+  border-color: #5c1d1b;
+  background: rgba(255, 250, 242, 0.92);
+  color: #5c1d1b;
+  transform: translateY(-1px);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e6d5bc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 146, 70, 0.58);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 29, 27, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-bell-sway,
+  .animate-bell-sway-slow,
+  .animate-diya-glow,
+  .animate-float-gentle {
+    animation: none !important;
+  }
+}
