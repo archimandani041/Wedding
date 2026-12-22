@@ -55,7 +55,7 @@ export default function Page4SaveTheDate({ config, onToast }) {
   return (
     <section
       id="page-4"
-      className="relative flex min-h-[100dvh] w-full flex-col justify-center overflow-hidden bg-transparent px-[clamp(16px,4vw,32px)] pb-[clamp(108px,20svh,168px)] pt-[clamp(48px,8svh,72px)] text-center lg:pb-[clamp(64px,10svh,110px)]"
+      className="relative flex min-h-[100dvh] w-full flex-col justify-center overflow-hidden bg-transparent px-[clamp(16px,4vw,32px)] pb-[clamp(112px,18svh,142px)] pt-[clamp(24px,4svh,44px)] text-center lg:pb-[clamp(44px,7svh,80px)]"
     >
       {/* Subtle warm watercolor wash */}
       <div aria-hidden="true" className="section-wash-left pointer-events-none absolute inset-0 z-0" />

@@ -24,7 +24,7 @@ export default function Page3FormalInvite({ config }) {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 h-full w-[clamp(48px,11vw,170px)] select-none object-cover object-right opacity-95"
+        className="pointer-events-none absolute bottom-0 left-[-10px] top-0 z-10 h-full w-[clamp(66px,15vw,210px)] select-none object-cover object-center opacity-95 sm:left-0"
       />
 
       {/* Top Right: Hanging floral toran tassels */}
@@ -56,7 +56,7 @@ export default function Page3FormalInvite({ config }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mx-auto flex w-full max-w-[780px] flex-col items-center pl-[clamp(58px,13.5vw,190px)] pr-[clamp(18px,5vw,64px)] text-center xl:px-10"
+        className="relative z-20 mx-auto flex w-full max-w-[780px] flex-col items-center pl-[clamp(62px,16.5vw,220px)] pr-[clamp(18px,5vw,64px)] text-center xl:px-10"
       >
         <GaneshaIcon className="h-[clamp(44px,8vw,72px)] w-[clamp(44px,8vw,72px)] text-[#5b412d]" />
 

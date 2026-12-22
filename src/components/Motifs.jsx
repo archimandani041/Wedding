@@ -387,16 +387,14 @@ export function MangoLeavesCorner({ side = 'left', className = '' }) {
           </g>
         );
       })}
-      {/* Mango leaves arching softly from corner */}
-      {side === 'left' && (
-        <g>
-          <path d="M-4 4 C28 10 56 26 78 52 C48 44 20 30 -4 14 Z" fill="#68783D" fillOpacity="0.72" />
-          <path d="M-2 10 C32 16 58 32 78 52" stroke="#465227" strokeWidth="0.9" strokeOpacity="0.55" />
-          <path d="M-4 18 C22 28 42 46 56 76 C30 62 12 44 -4 26 Z" fill="#7D8C4C" fillOpacity="0.68" />
-          <path d="M-2 22 C20 34 40 52 56 76" stroke="#4A572A" strokeWidth="0.85" strokeOpacity="0.5" />
-          <path d="M12 -4 C36 6 62 12 92 14 C64 24 38 22 12 8 Z" fill="#8C9956" fillOpacity="0.62" />
-        </g>
-      )}
+      {/* Mango leaves arching softly from corner (mirrored cleanly on right via -scale-x-100) */}
+      <g>
+        <path d="M-4 4 C28 10 56 26 78 52 C48 44 20 30 -4 14 Z" fill="#68783D" fillOpacity="0.72" />
+        <path d="M-2 10 C32 16 58 32 78 52" stroke="#465227" strokeWidth="0.9" strokeOpacity="0.55" />
+        <path d="M-4 18 C22 28 42 46 56 76 C30 62 12 44 -4 26 Z" fill="#7D8C4C" fillOpacity="0.68" />
+        <path d="M-2 22 C20 34 40 52 56 76" stroke="#4A572A" strokeWidth="0.85" strokeOpacity="0.5" />
+        <path d="M12 -4 C36 6 62 12 92 14 C64 24 38 22 12 8 Z" fill="#8C9956" fillOpacity="0.62" />
+      </g>
     </svg>
   );
 }

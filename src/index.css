@@ -84,20 +84,20 @@
 
 /* Soft top & side edge feather mask for Page 2 flush bottom hands */
 .hands-top-fade {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
 }
 
-/* On wide screens where hands are narrower than viewport, gently feather side edges into parchment */
-@media (min-width: 1024px) {
+/* On wider screens where hands are narrower than viewport, feather top corners and sides seamlessly */
+@media (min-width: 768px) {
   .hands-top-fade {
     -webkit-mask-image:
-      linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
-      linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, black 26%, black 100%),
+      linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
-      linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, black 26%, black 100%),
+      linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%);
     mask-composite: intersect;
   }
 }
