@@ -39,7 +39,7 @@ export default function Page2HeroTitle({ config, heroVisible = true, replayKey =
           <img
             src={config.images.templeBells}
             alt="Hanging antique brass temple bells"
-            className="w-28 select-none object-contain opacity-100 sm:w-40 md:w-48 lg:w-52"
+            className="w-24 select-none object-contain opacity-100 min-[400px]:w-28 sm:w-40 md:w-48 lg:w-52"
           />
         </div>
       </motion.div>
@@ -55,7 +55,7 @@ export default function Page2HeroTitle({ config, heroVisible = true, replayKey =
         <img
           src={config.images.omSymbol}
           alt="Sacred Om symbol"
-          className="w-20 select-none object-contain mix-blend-multiply sm:w-28 md:w-32"
+          className="w-[74px] select-none object-contain mix-blend-multiply min-[390px]:w-20 sm:w-28 md:w-32"
         />
       </motion.div>
 
@@ -65,27 +65,27 @@ export default function Page2HeroTitle({ config, heroVisible = true, replayKey =
         initial={{ opacity: 0, y: 20 }}
         animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 1.05, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mt-3 flex w-full max-w-[460px] flex-col items-center px-6 pb-[27dvh] text-center sm:mt-5 sm:pb-[35dvh] md:mt-6 md:pb-[39dvh]"
+        className="relative z-20 mt-2 flex w-full max-w-[460px] flex-col items-center px-4 pb-[26dvh] text-center min-[390px]:mt-3 min-[390px]:px-6 min-[390px]:pb-[28dvh] sm:mt-5 sm:pb-[35dvh] md:mt-6 md:pb-[39dvh]"
       >
-        <p className="font-serif text-[1.08rem] font-bold uppercase leading-none tracking-[0.26em] text-[#3a1f12] sm:text-[1.28rem] sm:tracking-[0.28em] md:text-[1.45rem]">
+        <p className="font-serif text-[0.94rem] font-bold uppercase leading-none tracking-[0.22em] text-[#3a1f12] min-[390px]:text-[1.06rem] min-[390px]:tracking-[0.26em] sm:text-[1.28rem] sm:tracking-[0.28em] md:text-[1.45rem]">
           {config.copy.heroEyebrow}
         </p>
 
-        <HeroLotusDivider className="mb-5 mt-2 w-[158px] sm:mb-7 sm:mt-2.5 sm:w-[190px] md:mb-8 md:w-[215px]" />
+        <HeroLotusDivider className="mb-4 mt-2 w-[142px] min-[390px]:mb-5 min-[390px]:w-[158px] sm:mb-7 sm:mt-2.5 sm:w-[190px] md:mb-8 md:w-[215px]" />
 
-        <h1 className="px-2 font-script text-[3.9rem] font-normal leading-[1.02] tracking-[0.01em] text-[#4d1f14] [text-shadow:0_1px_0_rgba(255,248,232,0.45)] sm:text-[5rem] md:text-[5.7rem]">
+        <h1 className="px-2 font-script text-[3.35rem] font-normal leading-[1.02] tracking-[0.01em] text-[#4d1f14] [text-shadow:0_1px_0_rgba(255,248,232,0.45)] min-[390px]:text-[3.8rem] sm:text-[5rem] md:text-[5.7rem]">
           {config.couple.brideFirst}
         </h1>
 
-        <span className="my-0.5 font-serif text-[1.65rem] font-medium italic leading-none text-[#4d1f14] sm:text-[2rem] md:text-[2.2rem]">
+        <span className="my-0.5 font-serif text-[1.45rem] font-medium italic leading-none text-[#4d1f14] min-[390px]:text-[1.65rem] sm:text-[2rem] md:text-[2.2rem]">
           &amp;
         </span>
 
-        <h1 className="px-2 font-script text-[3.9rem] font-normal leading-[1.02] tracking-[0.01em] text-[#4d1f14] [text-shadow:0_1px_0_rgba(255,248,232,0.45)] sm:text-[5rem] md:text-[5.7rem]">
+        <h1 className="px-2 font-script text-[3.35rem] font-normal leading-[1.02] tracking-[0.01em] text-[#4d1f14] [text-shadow:0_1px_0_rgba(255,248,232,0.45)] min-[390px]:text-[3.8rem] sm:text-[5rem] md:text-[5.7rem]">
           {config.couple.groomFirst}
         </h1>
 
-        <HeroLotusDivider className="mt-5 w-[158px] sm:mt-7 sm:w-[190px] md:mt-8 md:w-[215px]" />
+        <HeroLotusDivider className="mt-4 w-[142px] min-[390px]:mt-5 min-[390px]:w-[158px] sm:mt-7 sm:w-[190px] md:mt-8 md:w-[215px]" />
       </motion.div>
 
       {/* Bottom Flush Edge-to-Edge Close-Up Hands (original asset) */}
@@ -99,7 +99,7 @@ export default function Page2HeroTitle({ config, heroVisible = true, replayKey =
         <img
           src={config.images.handsClose}
           alt="Close-up of Lord Shiva and Goddess Parvati's hands meeting"
-          className="hands-top-fade w-full max-w-[1440px] select-none object-cover object-bottom opacity-100 sm:max-h-[48dvh] md:max-h-[50dvh]"
+          className="hands-top-fade max-h-[38dvh] w-full max-w-[1440px] select-none object-contain object-bottom opacity-100 sm:max-h-[48dvh] sm:object-cover md:max-h-[50dvh]"
         />
       </motion.div>
     </section>

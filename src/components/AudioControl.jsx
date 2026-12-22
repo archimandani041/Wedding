@@ -114,7 +114,7 @@ export default function AudioControl({ audioConfig, onToast }) {
               ? 'Mute music'
               : 'Play music'
         }
-        className="fixed left-3 top-3 z-50 flex h-9 w-9 items-center justify-center rounded-full border border-[#8e6c3d]/45 bg-[#f7f0e4]/80 text-maroon shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-maroon/60 hover:bg-[#f7f0e4] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:left-5 sm:top-5 sm:h-10 sm:w-10"
+        className="fixed left-[max(0.75rem,env(safe-area-inset-left))] top-[max(0.75rem,env(safe-area-inset-top))] z-50 flex h-9 w-9 items-center justify-center rounded-full border border-[#8e6c3d]/45 bg-[#f7f0e4]/80 text-maroon shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-maroon/60 hover:bg-[#f7f0e4] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:left-5 sm:top-5 sm:h-10 sm:w-10"
       >
         {isPlaying && (
           <span

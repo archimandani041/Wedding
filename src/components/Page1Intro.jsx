@@ -111,8 +111,8 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
         className="relative h-full w-full"
       >
         {/* Locked-aspect hands stage so Shiva & Parvati's hands meet cleanly on EVERY screen size */}
-        <div className="pointer-events-none absolute inset-x-0 top-[4%] z-20 flex h-[56dvh] items-center justify-center sm:top-[6%] sm:h-[58dvh]">
-          <div className="relative aspect-square h-full max-h-[540px] max-w-full">
+        <div className="pointer-events-none absolute inset-x-0 top-[7%] z-20 flex h-[54dvh] items-center justify-center px-2 sm:top-[6%] sm:h-[58dvh] sm:px-0">
+          <div className="relative aspect-square w-full max-w-[360px] max-h-[54dvh] sm:h-full sm:w-auto sm:max-h-[540px] sm:max-w-full">
             {/* Soft golden divine aura blooming once hands unite */}
             <div className="pointer-events-none absolute left-[52%] top-[42%] z-[15] -translate-x-1/2 -translate-y-1/2">
               <motion.div
@@ -199,7 +199,7 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
           transition={{ duration: fadingOut ? FADE_DURATION * 0.85 : 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none absolute bottom-0 left-[-14px] z-[6]"
         >
-          <BananaLeavesCorner side="left" className="h-40 w-40 sm:h-52 sm:w-52 md:h-60 md:w-60" />
+          <BananaLeavesCorner side="left" className="h-28 w-28 min-[400px]:h-32 min-[400px]:w-32 sm:h-52 sm:w-52 md:h-60 md:w-60" />
         </motion.div>
 
         {/* Bottom-left elephant-on-table / pot vignette flush at bottom-left corner */}
@@ -214,7 +214,7 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
             delay: 0.06,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="pointer-events-none absolute bottom-[-4px] left-0 z-[8] w-28 select-none object-contain opacity-100 sm:w-40 md:w-48"
+          className="pointer-events-none absolute bottom-[-4px] left-0 z-[8] w-20 select-none object-contain opacity-100 min-[400px]:w-24 sm:w-40 md:w-48"
         />
 
         {/* Bottom-right tall banana leaves flush at bottom-right corner */}
@@ -228,7 +228,7 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
           }}
           className="pointer-events-none absolute bottom-0 right-[-14px] z-[8]"
         >
-          <BananaLeavesCorner side="right" className="h-44 w-44 sm:h-56 sm:w-56 md:h-64 md:w-64" />
+          <BananaLeavesCorner side="right" className="h-28 w-28 min-[400px]:h-36 min-[400px]:w-36 sm:h-56 sm:w-56 md:h-64 md:w-64" />
         </motion.div>
 
         {/* Bride & Groom anchored flush BOTTOM-CENTER gazing upward */}
@@ -243,7 +243,7 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
               duration: fadingOut ? FADE_DURATION * 0.85 : 1.25,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="pointer-events-none relative z-10 w-[180px] origin-bottom select-none object-contain object-bottom will-change-transform sm:w-[235px] md:w-[265px]"
+            className="pointer-events-none relative z-10 w-[138px] origin-bottom select-none object-contain object-bottom will-change-transform min-[390px]:w-[158px] min-[430px]:w-[175px] sm:w-[235px] md:w-[265px]"
           />
         </div>
 
@@ -251,7 +251,7 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
         <button
           type="button"
           onClick={handleSkip}
-          className="absolute bottom-4 right-4 z-40 rounded-full border border-[#8e6c3d]/40 bg-[#f7f0e4]/75 px-3.5 py-1.5 font-serif text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5c4330] backdrop-blur-sm transition hover:bg-[#f7f0e4] sm:bottom-6 sm:right-6"
+          className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-40 rounded-full border border-[#8e6c3d]/40 bg-[#f7f0e4]/75 px-3.5 py-1.5 font-serif text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5c4330] backdrop-blur-sm transition hover:bg-[#f7f0e4] sm:bottom-6 sm:right-6 sm:top-auto"
         >
           Skip
         </button>

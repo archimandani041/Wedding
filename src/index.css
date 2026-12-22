@@ -9,10 +9,13 @@
     color: #3a2618;
     font-family: 'Cormorant Garamond', Georgia, serif;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    max-width: 100%;
   }
 
   body {
     overflow-x: hidden;
+    max-width: 100%;
     background-color: #eadcc6;
     color: #3a2618;
     min-height: 100dvh;

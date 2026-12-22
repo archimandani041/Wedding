@@ -174,10 +174,10 @@ export default function App() {
                 alt="Sacred Om symbol"
                 className="mb-4 w-20 object-contain mix-blend-multiply sm:w-24"
               />
-              <h2 className="script-ink font-script text-6xl">
+              <h2 className="script-ink font-script text-5xl sm:text-6xl">
                 With Blessings
               </h2>
-              <p className="mt-3 font-serif text-lg italic leading-relaxed text-[#5b412e]">
+              <p className="mt-3 font-serif text-base italic leading-relaxed text-[#5b412e] sm:text-lg">
                 We look forward to celebrating with you on {weddingConfig.date.displayDate}.
               </p>
               <p className="mt-4 font-serif text-xs font-semibold uppercase tracking-[0.26em] text-maroon">
