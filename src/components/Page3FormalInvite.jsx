@@ -3,9 +3,62 @@ import { motion } from 'framer-motion';
 import { DiamondDivider, FloralToranTassels, GaneshaIcon } from './Motifs';
 
 /**
+ * Full-bleed uncut wooden temple pillar:
+ *   - On mobile/tablet (<1024px), splits seamlessly along the straight fluted shaft (y=560..640)
+ *     so the entire lotus capital AND carved pedestal base stay 100% uncut at full viewport height.
+ *   - On desktop (>=1024px), renders the natural single full-height image.
+ */
+function ResponsiveTemplePillar({ src }) {
+  return (
+    <>
+      {/* Mobile / Tablet: 3-band seamless pillar (100% uncut capital & base, full height shaft) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none flex h-full w-[clamp(76px,18vw,175px)] select-none flex-col items-stretch opacity-95 lg:hidden"
+      >
+        {/* Top Capital + Upper Shaft (y: 0..600) */}
+        <svg
+          viewBox="0 0 338 600"
+          preserveAspectRatio="xMidYMin meet"
+          className="block w-full shrink-0"
+          style={{ aspectRatio: '338 / 600' }}
+        >
+          <image href={src} x="0" y="0" width="338" height="1100" />
+        </svg>
+
+        {/* Seamless Pure Vertical Fluted Shaft (y: 598..642) */}
+        <svg
+          viewBox="0 598 338 44"
+          preserveAspectRatio="none"
+          className="-my-[1px] block min-h-0 w-full flex-1"
+        >
+          <image href={src} x="0" y="0" width="338" height="1100" />
+        </svg>
+
+        {/* Lower Shaft + Sage Leaves + Full Pedestal Base (y: 640..1100) */}
+        <svg
+          viewBox="0 640 338 460"
+          preserveAspectRatio="xMidYMax meet"
+          className="block w-full shrink-0"
+          style={{ aspectRatio: '338 / 460' }}
+        >
+          <image href={src} x="0" y="0" width="338" height="1100" />
+        </svg>
+      </div>
+
+      {/* Desktop: natural full-height single image */}
+      <img
+        src={src}
+        alt="Carved wooden Hindu temple pillar"
+        className="pointer-events-none hidden h-full w-auto select-none object-contain object-left opacity-95 lg:block"
+      />
+    </>
+  );
+}
+
+/**
  * Page 3: Fluid Responsive Formal Invitation Card
- *   - Uses fluid `clamp()` clearance tied directly to the pillar width so text NEVER touches the left pillar
- *     at ANY screen width (320px phone, 768px tablet, 1024px laptop, 1440px+ desktop).
+ *   - Uses ResponsiveTemplePillar so NO part of the lotus capital or base is ever cut off on mobile.
  */
 export default function Page3FormalInvite({ config }) {
   return (
@@ -16,16 +69,16 @@ export default function Page3FormalInvite({ config }) {
       {/* Subtle organic warm wash */}
       <div aria-hidden="true" className="section-wash-right pointer-events-none absolute inset-0 z-0" />
 
-      {/* Left Pillar: full height flush left edge with fluid width */}
-      <motion.img
-        src={config.images.templePillar}
-        alt="Carved wooden Hindu temple pillar"
-        initial={{ opacity: 0, x: -24 }}
+      {/* Left Pillar: full height flush left edge, completely uncut on every screen */}
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute bottom-0 left-[-10px] top-0 z-10 h-full w-[clamp(66px,15vw,210px)] select-none object-cover object-center opacity-95 sm:left-0"
-      />
+        className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 h-full"
+      >
+        <ResponsiveTemplePillar src={config.images.templePillar} />
+      </motion.div>
 
       {/* Top Right: Hanging floral toran tassels */}
       <motion.div
@@ -56,7 +109,7 @@ export default function Page3FormalInvite({ config }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mx-auto flex w-full max-w-[780px] flex-col items-center pl-[clamp(62px,16.5vw,220px)] pr-[clamp(18px,5vw,64px)] text-center xl:px-10"
+        className="relative z-20 mx-auto flex w-full max-w-[780px] flex-col items-center pl-[clamp(74px,18vw,190px)] pr-[clamp(16px,5vw,64px)] text-center xl:px-10"
       >
         <GaneshaIcon className="h-[clamp(44px,8vw,72px)] w-[clamp(44px,8vw,72px)] text-[#5b412d]" />
 
