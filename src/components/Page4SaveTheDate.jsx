@@ -21,14 +21,9 @@ function padTwo(val) {
 }
 
 /**
- * Page 4: Save The Date & Live Countdown (Exact match to video frames 00:08 – 00:09)
- *   - Full-width responsive layout
- *   - Top Right: Hanging brass temple bells flush right
- *   - Top Center: Golden Trishul & Damaru motif
- *   - Center: SAVE THE DATE / 24 / DECEMBER 2026 / Thursday | 11:00 AM - 2:00 PM /
- *     Wedding in / 4-box live countdown / Add to Apple Calendar / Add to Google Calendar
- *   - Bottom Left: Brass Kalash with coconut & jasmine garland
- *   - Bottom Right: Soft pink lotus cluster peek matching video frame 00:09
+ * Page 4: Fluid Responsive Save The Date & Live Countdown
+ *   - All corner art scales smoothly via `clamp()` combining `vw` & `svh` so nothing collides
+ *     on small phones, tablets, landscape screens, or ultrawide monitors.
  */
 export default function Page4SaveTheDate({ config, onToast }) {
   const [timeLeft, setTimeLeft] = useState(() => computeTimeLeft(config.date.countdownTargetISO));
@@ -60,7 +55,7 @@ export default function Page4SaveTheDate({ config, onToast }) {
   return (
     <section
       id="page-4"
-      className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden bg-transparent px-4 pb-32 pt-14 text-center min-[390px]:px-5 min-[390px]:pb-36 sm:px-8 sm:pb-28 sm:pt-12"
+      className="relative flex min-h-[100dvh] w-full flex-col justify-center overflow-hidden bg-transparent px-[clamp(16px,4vw,32px)] pb-[clamp(108px,20svh,168px)] pt-[clamp(48px,8svh,72px)] text-center lg:pb-[clamp(64px,10svh,110px)]"
     >
       {/* Subtle warm watercolor wash */}
       <div aria-hidden="true" className="section-wash-left pointer-events-none absolute inset-0 z-0" />
@@ -77,7 +72,7 @@ export default function Page4SaveTheDate({ config, onToast }) {
           <img
             src={config.images.templeBells}
             alt="Hanging antique brass temple bells"
-            className="w-20 select-none object-contain opacity-100 min-[390px]:w-24 sm:w-36 md:w-44"
+            className="w-[clamp(70px,min(17vw,22svh),176px)] select-none object-contain opacity-100"
           />
         </div>
       </motion.div>
@@ -90,10 +85,10 @@ export default function Page4SaveTheDate({ config, onToast }) {
         whileInView={{ opacity: 0.98, x: 0, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.95, delay: 0.12 }}
-        className="pointer-events-none absolute bottom-0 left-0 z-10 w-28 select-none object-contain min-[390px]:w-32 sm:w-52 md:w-64 lg:w-72"
+        className="pointer-events-none absolute bottom-0 left-0 z-10 w-[clamp(90px,min(22vw,26svh),275px)] select-none object-contain"
       />
 
-      {/* Bottom Right Corner: Delicate Pink Lotus Cluster matching video frame 00:09 */}
+      {/* Bottom Right Corner: Delicate Pink Lotus Cluster */}
       <motion.img
         src={config.images.lotusCorner}
         alt=""
@@ -102,7 +97,7 @@ export default function Page4SaveTheDate({ config, onToast }) {
         whileInView={{ opacity: 0.88, x: 0, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.95, delay: 0.14 }}
-        className="pointer-events-none absolute bottom-[-10px] right-[-14px] z-10 w-24 select-none object-contain min-[390px]:w-28 sm:bottom-[-12px] sm:right-[-16px] sm:w-44 md:w-52 lg:w-60"
+        className="pointer-events-none absolute bottom-[-10px] right-[-14px] z-10 w-[clamp(80px,min(19vw,23svh),230px)] select-none object-contain"
       />
 
       {/* Center Content */}
@@ -111,39 +106,39 @@ export default function Page4SaveTheDate({ config, onToast }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mx-auto my-auto flex w-full max-w-[460px] flex-col items-center sm:max-w-[520px]"
+        className="relative z-20 mx-auto flex w-full max-w-[520px] flex-col items-center"
       >
         {/* Top Center Trishul */}
         <img
           src={config.images.trishul}
           alt="Golden Trishul and Damaru motif"
-          className="animate-float-gentle mb-2 w-20 select-none object-contain min-[390px]:w-24 sm:w-32 md:w-36"
+          className="animate-float-gentle mb-2 w-[clamp(74px,min(18vw,15svh),142px)] select-none object-contain"
         />
 
         {/* SAVE THE DATE Heading */}
-        <p className="font-serif text-base font-medium uppercase tracking-[0.2em] text-[#4a3120] min-[390px]:text-lg min-[390px]:tracking-[0.22em] sm:text-xl md:text-2xl">
+        <p className="font-serif text-[clamp(1rem,4vw,1.5rem)] font-medium uppercase tracking-[clamp(0.16em,0.5vw,0.22em)] text-[#4a3120]">
           {config.copy.saveTheDateHeading}
         </p>
 
-        <DiamondDivider className="my-2.5 w-[76%] max-w-[230px] min-[390px]:max-w-[260px] sm:my-3 sm:max-w-[320px]" />
+        <DiamondDivider className="my-2.5 w-[min(80%,320px)]" />
 
         {/* Large Day Number */}
-        <h2 className="font-serif text-5xl font-bold leading-none tracking-[0.04em] text-maroon min-[390px]:text-6xl sm:text-7xl md:text-[5.5rem]">
+        <h2 className="font-serif text-[clamp(3.2rem,14vw,5.5rem)] font-bold leading-none tracking-[0.04em] text-maroon">
           {config.date.dayNumber}
         </h2>
 
-        <p className="mt-1 font-serif text-xl font-medium uppercase tracking-[0.14em] text-[#3a2618] min-[390px]:text-2xl min-[390px]:tracking-[0.16em] sm:text-3xl">
+        <p className="mt-1 font-serif text-[clamp(1.25rem,5vw,1.9rem)] font-medium uppercase tracking-[clamp(0.12em,0.4vw,0.16em)] text-[#3a2618]">
           {config.date.monthYear}
         </p>
 
-        <p className="mt-1.5 font-serif text-sm font-medium tracking-[0.05em] text-[#5b412e] min-[390px]:text-base min-[390px]:tracking-[0.06em] sm:text-lg md:text-xl">
+        <p className="mt-1.5 font-serif text-[clamp(0.9rem,3.2vw,1.2rem)] font-medium tracking-[0.05em] text-[#5b412e]">
           {config.date.displayDayWithTime}
         </p>
 
-        <DiamondDivider className="mt-3 w-[76%] max-w-[230px] min-[390px]:mt-3.5 min-[390px]:max-w-[260px] sm:mt-4 sm:max-w-[320px]" />
+        <DiamondDivider className="mt-3 w-[min(80%,320px)]" />
 
         {/* Italic Countdown Label */}
-        <p className="mt-2 font-serif text-lg italic tracking-[0.05em] text-[#4a3120] min-[390px]:mt-2.5 min-[390px]:text-xl sm:text-2xl">
+        <p className="mt-2.5 font-serif text-[clamp(1.1rem,4vw,1.5rem)] italic tracking-[0.05em] text-[#4a3120]">
           {config.copy.countdownLabel}
         </p>
 
@@ -152,17 +147,17 @@ export default function Page4SaveTheDate({ config, onToast }) {
           role="timer"
           aria-live="off"
           aria-label="Countdown to the wedding"
-          className="mt-3.5 grid w-full max-w-[340px] grid-cols-4 gap-1.5 min-[390px]:mt-4 min-[390px]:max-w-[400px] min-[390px]:gap-2.5 sm:max-w-[440px] sm:gap-3.5"
+          className="mt-3.5 grid w-full max-w-[min(94vw,440px)] grid-cols-4 gap-[clamp(6px,2vw,14px)]"
         >
           {units.map((unit) => (
             <div
               key={unit.label}
-              className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-[#8e6c3d]/28 bg-[#f7f0e4]/62 px-1 py-2.5 shadow-[inset_0_1px_0_rgba(255,250,240,0.75)] backdrop-blur-[2px] min-[390px]:py-3.5 sm:py-4"
+              className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-[#8e6c3d]/28 bg-[#f7f0e4]/65 px-1 py-[clamp(10px,2.5svh,16px)] shadow-[inset_0_1px_0_rgba(255,250,240,0.75)] backdrop-blur-[2px]"
             >
-              <span className="font-serif text-2xl font-bold tabular-nums leading-none text-[#3a2618] min-[390px]:text-3xl sm:text-4xl">
+              <span className="font-serif text-[clamp(1.35rem,6vw,2.25rem)] font-bold tabular-nums leading-none text-[#3a2618]">
                 {unit.value}
               </span>
-              <span className="mt-1 font-serif text-[10px] font-medium tracking-[0.04em] text-[#664a34] min-[390px]:mt-1.5 min-[390px]:text-xs min-[390px]:tracking-[0.06em] sm:text-sm">
+              <span className="mt-1 font-serif text-[clamp(0.6rem,2.4vw,0.875rem)] font-medium tracking-[0.04em] text-[#664a34]">
                 {unit.label}
               </span>
             </div>
@@ -170,11 +165,11 @@ export default function Page4SaveTheDate({ config, onToast }) {
         </div>
 
         {/* Stacked Calendar Pill Buttons */}
-        <div className="mt-5 flex w-full max-w-[290px] flex-col items-center gap-2.5 min-[390px]:mt-6 min-[390px]:max-w-[340px] min-[390px]:gap-3 sm:mt-7 sm:max-w-[380px] sm:gap-3.5">
+        <div className="mt-5 flex w-full max-w-[min(92vw,370px)] flex-col items-center gap-3 sm:mt-7">
           <button
             type="button"
             onClick={handleAppleCalendar}
-            className="w-full rounded-full bg-maroon px-5 py-3 font-serif text-sm font-medium tracking-[0.04em] text-[#f8f2e8] shadow-[0_10px_22px_-10px_rgba(92,29,27,0.55)] transition duration-300 hover:-translate-y-0.5 hover:bg-maroon-dark min-[390px]:px-6 min-[390px]:py-3.5 min-[390px]:text-base min-[390px]:tracking-[0.05em] sm:text-lg"
+            className="w-full rounded-full bg-maroon px-5 py-3 font-serif text-[clamp(0.9rem,3.4vw,1.1rem)] font-medium tracking-[0.04em] text-[#f8f2e8] shadow-[0_10px_22px_-10px_rgba(92,29,27,0.55)] transition duration-300 hover:-translate-y-0.5 hover:bg-maroon-dark sm:py-3.5"
           >
             Add to Apple Calendar
           </button>
@@ -183,7 +178,7 @@ export default function Page4SaveTheDate({ config, onToast }) {
             href={googleCalendarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="pill-outline w-full rounded-full px-5 py-3 font-serif text-sm font-medium tracking-[0.04em] min-[390px]:px-6 min-[390px]:py-3.5 min-[390px]:text-base sm:text-lg"
+            className="pill-outline w-full rounded-full px-5 py-3 font-serif text-[clamp(0.9rem,3.4vw,1.1rem)] font-medium tracking-[0.04em] sm:py-3.5"
           >
             Add to Google Calendar
           </a>

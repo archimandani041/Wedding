@@ -8,14 +8,9 @@ const FADE_DURATION = 0.95;
 const TOTAL_DONE_MS = HOLD_END_MS + FADE_DURATION * 1000;
 
 /**
- * Page 1: Full-Viewport Responsive Opening Handshake Intro (matches video 0:00 – 0:03)
- *
- *   - Uses ONLY the two separate transparent hands (`shiva-hand.png` & `parvati-hand.png`).
- *     No `hands-close.png` red-sleeve image on Page 1.
- *   - Left Hand (Lord Shiva): glides smoothly from top-left reaching down-right.
- *   - Right Hand (Goddess Parvati): glides smoothly from bottom-right/right curving
- *     up-left so her fair mehndi fingers gently meet/rest on Shiva's hand.
- *   - Bottom Center: Bride & Groom gazing upward toward the divine hands.
+ * Page 1: Fluid Responsive Opening Handshake Intro (works across every phone, tablet, landscape & desktop)
+ *   - Uses a real 2-row flex layout so Shiva & Parvati's hands NEVER collide with the couple below.
+ *   - Hands stage scales with `min(84vw, 54svh, 520px)` while staying perfectly square so fingers meet identically everywhere.
  */
 export default function Page1Intro({ config, replayKey, onTransitionStart, onComplete }) {
   const [united, setUnited] = useState(false);
@@ -59,7 +54,7 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
       {/* Continuous watercolor paper grain */}
       <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-[1]" />
 
-      {/* Subtle floating golden bokeh & stardust motes across entire viewport */}
+      {/* Subtle floating golden bokeh & stardust motes */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2]">
         {[
           { l: '8%', t: '14%', d: 0.0, s: 7, o: 0.36 },
@@ -86,45 +81,41 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
         ))}
       </div>
 
-      {/* Soft golden cloud line motifs matching the uploaded video */}
+      {/* Soft golden cloud line motifs */}
       <motion.div
         initial={{ opacity: 0, x: 18 }}
-        animate={{ opacity: 0.75, x: 0 }}
+        animate={{ opacity: 0.72, x: 0 }}
         transition={{ duration: 1.4, delay: 0.1, ease: 'easeOut' }}
         className="pointer-events-none absolute right-[-8px] top-[10%] z-[4]"
       >
-        <CloudSwirl className="h-16 w-40 sm:h-20 sm:w-52 md:h-24 md:w-64" />
+        <CloudSwirl className="h-auto w-[clamp(110px,22vw,250px)]" />
       </motion.div>
       <motion.div
         initial={{ opacity: 0, x: -18 }}
-        animate={{ opacity: 0.72, x: 0 }}
+        animate={{ opacity: 0.68, x: 0 }}
         transition={{ duration: 1.4, delay: 0.2, ease: 'easeOut' }}
         className="pointer-events-none absolute bottom-[26%] left-[-12px] z-[4]"
       >
-        <CloudSwirl className="h-16 w-44 -scale-x-100 sm:h-20 sm:w-56 md:h-24 md:w-64" />
+        <CloudSwirl className="h-auto w-[clamp(120px,24vw,260px)] -scale-x-100" />
       </motion.div>
 
-      {/* Main Responsive Stage: Hands reach across full width harmoniously */}
+      {/* Main Fluid Stage: real flex-col ensures hands above never collide with couple below */}
       <motion.div
         animate={fadingOut ? { scale: 1.03, y: -8 } : { scale: 1, y: 0 }}
         transition={{ duration: FADE_DURATION, ease: [0.22, 1, 0.36, 1] }}
-        className="relative h-full w-full"
+        className="relative flex h-full w-full flex-col items-center justify-between pt-[clamp(16px,5svh,52px)]"
       >
-        {/* Locked-aspect hands stage so Shiva & Parvati's hands meet cleanly on EVERY screen size */}
-        <div className="pointer-events-none absolute inset-x-0 top-[7%] z-20 flex h-[54dvh] items-center justify-center px-2 sm:top-[6%] sm:h-[58dvh] sm:px-0">
-          <div className="relative aspect-square w-full max-w-[360px] max-h-[54dvh] sm:h-full sm:w-auto sm:max-h-[540px] sm:max-w-full">
+        {/* Upper Hands Zone — locked square geometry scaled by both vw and svh */}
+        <div className="pointer-events-none relative z-20 flex w-full flex-1 items-center justify-center px-4">
+          <div className="relative aspect-square w-[min(80vw,54svh,500px)]">
             {/* Soft golden divine aura blooming once hands unite */}
             <div className="pointer-events-none absolute left-[52%] top-[42%] z-[15] -translate-x-1/2 -translate-y-1/2">
               <motion.div
                 aria-hidden="true"
                 initial={{ opacity: 0, scale: 0.45 }}
-                animate={
-                  united
-                    ? { opacity: 0.85, scale: 1.2 }
-                    : { opacity: 0, scale: 0.45 }
-                }
+                animate={united ? { opacity: 0.85, scale: 1.2 } : { opacity: 0, scale: 0.45 }}
                 transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-                className="divine-aura h-60 w-72 rounded-full sm:h-72 sm:w-[22rem]"
+                className="divine-aura h-[56%] w-[68%] min-h-[160px] min-w-[190px] rounded-full"
               />
             </div>
 
@@ -152,7 +143,7 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
               </div>
             )}
 
-            {/* Left Hand — Lord Shiva: continuous smooth glide from TOP-LEFT down & right */}
+            {/* Left Hand — Lord Shiva */}
             <motion.div
               animate={united ? { y: 3 } : { y: 0 }}
               transition={{ duration: 1.5, ease: 'easeInOut' }}
@@ -169,7 +160,7 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
               />
             </motion.div>
 
-            {/* Right Hand — Goddess Parvati: curved glide from RIGHT/BOTTOM-RIGHT to meet Shiva's hand */}
+            {/* Right Hand — Goddess Parvati */}
             <motion.div
               animate={united ? { y: 3 } : { y: 0 }}
               transition={{ duration: 1.5, ease: 'easeInOut' }}
@@ -192,17 +183,33 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
           </div>
         </div>
 
-        {/* Bottom-left botanical banana leaves flush at bottom-left corner */}
+        {/* Lower Zone: Bride & Groom flush bottom-center */}
+        <div className="pointer-events-none relative z-10 flex w-full shrink-0 items-end justify-center">
+          <motion.img
+            key={`couple-${replayKey}`}
+            src={config.images.couple}
+            alt="Bride and groom looking up toward the divine hands"
+            initial={{ opacity: 0.94, y: 18 }}
+            animate={fadingOut ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}
+            transition={{
+              duration: fadingOut ? FADE_DURATION * 0.85 : 1.25,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="pointer-events-none relative z-10 w-[clamp(108px,min(40vw,24svh),260px)] origin-bottom select-none object-contain object-bottom will-change-transform"
+          />
+        </div>
+
+        {/* Bottom-left botanical banana leaves */}
         <motion.div
           initial={{ opacity: 0, x: -16, rotate: -2 }}
-          animate={fadingOut ? { opacity: 0, x: -10 } : { opacity: 0.85, x: 0, rotate: 0 }}
+          animate={fadingOut ? { opacity: 0, x: -10 } : { opacity: 0.82, x: 0, rotate: 0 }}
           transition={{ duration: fadingOut ? FADE_DURATION * 0.85 : 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none absolute bottom-0 left-[-14px] z-[6]"
         >
-          <BananaLeavesCorner side="left" className="h-28 w-28 min-[400px]:h-32 min-[400px]:w-32 sm:h-52 sm:w-52 md:h-60 md:w-60" />
+          <BananaLeavesCorner side="left" className="h-auto w-[clamp(105px,24vw,240px)]" />
         </motion.div>
 
-        {/* Bottom-left elephant-on-table / pot vignette flush at bottom-left corner */}
+        {/* Bottom-left elephant-on-table vignette */}
         <motion.img
           src={config.images.elephantTable}
           alt=""
@@ -214,13 +221,13 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
             delay: 0.06,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="pointer-events-none absolute bottom-[-4px] left-0 z-[8] w-20 select-none object-contain opacity-100 min-[400px]:w-24 sm:w-40 md:w-48"
+          className="pointer-events-none absolute bottom-[-4px] left-0 z-[8] w-[clamp(68px,min(22vw,20svh),190px)] select-none object-contain opacity-100"
         />
 
-        {/* Bottom-right tall banana leaves flush at bottom-right corner */}
+        {/* Bottom-right tall banana leaves */}
         <motion.div
           initial={{ opacity: 0, x: 16, rotate: 2 }}
-          animate={fadingOut ? { opacity: 0, x: 10 } : { opacity: 0.92, x: 0, rotate: 0 }}
+          animate={fadingOut ? { opacity: 0, x: 10 } : { opacity: 0.88, x: 0, rotate: 0 }}
           transition={{
             duration: fadingOut ? FADE_DURATION * 0.85 : 1.2,
             delay: 0.06,
@@ -228,30 +235,14 @@ export default function Page1Intro({ config, replayKey, onTransitionStart, onCom
           }}
           className="pointer-events-none absolute bottom-0 right-[-14px] z-[8]"
         >
-          <BananaLeavesCorner side="right" className="h-28 w-28 min-[400px]:h-36 min-[400px]:w-36 sm:h-56 sm:w-56 md:h-64 md:w-64" />
+          <BananaLeavesCorner side="right" className="h-auto w-[clamp(105px,26vw,255px)]" />
         </motion.div>
-
-        {/* Bride & Groom anchored flush BOTTOM-CENTER gazing upward */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-center">
-          <motion.img
-            key={`couple-${replayKey}`}
-            src={config.images.couple}
-            alt="Bride and groom looking up toward the divine hands"
-            initial={{ opacity: 0.94, y: 18 }}
-            animate={fadingOut ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}
-            transition={{
-              duration: fadingOut ? FADE_DURATION * 0.85 : 1.25,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="pointer-events-none relative z-10 w-[138px] origin-bottom select-none object-contain object-bottom will-change-transform min-[390px]:w-[158px] min-[430px]:w-[175px] sm:w-[235px] md:w-[265px]"
-          />
-        </div>
 
         {/* Subtle tap-to-skip pill button */}
         <button
           type="button"
           onClick={handleSkip}
-          className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-40 rounded-full border border-[#8e6c3d]/40 bg-[#f7f0e4]/75 px-3.5 py-1.5 font-serif text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5c4330] backdrop-blur-sm transition hover:bg-[#f7f0e4] sm:bottom-6 sm:right-6 sm:top-auto"
+          className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-40 rounded-full border border-[#8e6c3d]/40 bg-[#f7f0e4]/80 px-3.5 py-1.5 font-serif text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5c4330] backdrop-blur-sm transition hover:bg-[#f7f0e4] sm:bottom-6 sm:right-6 sm:top-auto"
         >
           Skip
         </button>

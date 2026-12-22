@@ -88,6 +88,20 @@
   mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
 }
 
+/* On wide screens where hands are narrower than viewport, gently feather side edges into parchment */
+@media (min-width: 1024px) {
+  .hands-top-fade {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
+      linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
+      linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
 /* Soft watercolor vignette mask for edges of close-up hands on very wide screens */
 .hands-wide-mask {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 100%);
