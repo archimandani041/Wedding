@@ -62,25 +62,15 @@
   filter: blur(22px);
 }
 
-/* Rich antique brown & mahogany script text matching reference Page 2 */
+/* Rich antique brown & maroon script text */
 .script-ink {
-  color: #4d1f14;
-  text-shadow: 0 1px 0 rgba(255, 248, 232, 0.45);
+  color: #3a2618;
+  text-shadow: 0 1px 0 rgba(255, 248, 232, 0.55);
 }
 
 .script-maroon {
   color: #5c1d1b;
   text-shadow: 0 1px 0 rgba(255, 248, 232, 0.55);
-}
-
-/* Soft warm watercolor parchment blooms specifically mirroring Page 2 reference */
-.hero-watercolor-wash {
-  background:
-    radial-gradient(ellipse 52% 42% at 6% 14%, rgba(190, 148, 98, 0.34) 0%, rgba(212, 178, 134, 0.14) 48%, rgba(239, 227, 208, 0) 80%),
-    radial-gradient(ellipse 46% 38% at 96% 18%, rgba(186, 146, 98, 0.28) 0%, rgba(212, 178, 134, 0.1) 52%, rgba(239, 227, 208, 0) 82%),
-    radial-gradient(ellipse 68% 48% at 50% 42%, rgba(253, 248, 238, 0.6) 0%, rgba(244, 233, 214, 0.18) 58%, rgba(239, 227, 208, 0) 100%),
-    radial-gradient(ellipse 46% 36% at 10% 82%, rgba(184, 144, 98, 0.24) 0%, rgba(239, 227, 208, 0) 76%),
-    radial-gradient(ellipse 44% 34% at 92% 76%, rgba(182, 142, 96, 0.22) 0%, rgba(239, 227, 208, 0) 78%);
 }
 
 /* Hanging pendulum pivot */

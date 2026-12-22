@@ -153,57 +153,58 @@ export function LotusDivider({ className = 'w-48 sm:w-56' }) {
 
 /**
  * Fine-line antique bronze lotus divider tailored to Page 2 reference image.
- * Delicate crisp thin lines flanking an unfilled line-art lotus blossom.
+ * Compact crisp horizontal lines meeting a prominent unfilled outline lotus blossom.
  */
-export function HeroLotusDivider({ className = 'w-[220px] sm:w-[270px]' }) {
-  const gradLeftId = React.useId();
-  const gradRightId = React.useId();
-
+export function HeroLotusDivider({ className = 'w-[148px] sm:w-[172px] md:w-[188px]' }) {
   return (
     <div className={`flex items-center justify-center ${className}`} aria-hidden="true">
       <svg
-        viewBox="0 0 320 26"
+        viewBox="0 0 220 30"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-auto w-full text-[#5c3d24]"
+        className="h-auto w-full text-[#4a2b17]"
         preserveAspectRatio="xMidYMid meet"
       >
-        <defs>
-          <linearGradient id={gradLeftId} x1="0" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#5c3d24" stopOpacity="0" />
-            <stop offset="18%" stopColor="#5c3d24" stopOpacity="0.82" />
-            <stop offset="100%" stopColor="#5c3d24" stopOpacity="0.92" />
-          </linearGradient>
-          <linearGradient id={gradRightId} x1="188" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#5c3d24" stopOpacity="0.92" />
-            <stop offset="82%" stopColor="#5c3d24" stopOpacity="0.82" />
-            <stop offset="100%" stopColor="#5c3d24" stopOpacity="0" />
-          </linearGradient>
-        </defs>
+        {/* Crisp left & right horizontal lines meeting the lotus cleanly */}
+        <line
+          x1="4"
+          y1="20.5"
+          x2="82"
+          y2="20.5"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeOpacity="0.92"
+          strokeLinecap="round"
+        />
+        <line
+          x1="138"
+          y1="20.5"
+          x2="216"
+          y2="20.5"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeOpacity="0.92"
+          strokeLinecap="round"
+        />
 
-        {/* Left delicate line fading smoothly to outer edge */}
-        <line x1="2" y1="16.5" x2="134" y2="16.5" stroke={`url(#${gradLeftId})`} strokeWidth="1" strokeLinecap="round" />
-        {/* Right delicate line fading smoothly to outer edge */}
-        <line x1="186" y1="16.5" x2="318" y2="16.5" stroke={`url(#${gradRightId})`} strokeWidth="1" strokeLinecap="round" />
-
-        {/* Subtle end dots flanking the lotus */}
-        <circle cx="136.5" cy="16.5" r="0.9" fill="currentColor" fillOpacity="0.65" />
-        <circle cx="183.5" cy="16.5" r="0.9" fill="currentColor" fillOpacity="0.65" />
-
-        {/* Center lotus flower (fine unfilled outline matching reference) */}
-        <g stroke="currentColor" strokeWidth="1.05" strokeLinecap="round" strokeLinejoin="round">
+        {/* Centered fine-line outline lotus blossom (~28% of divider width, matching reference) */}
+        <g stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
           {/* Center tall petal */}
-          <path d="M160 19.5 C156.2 14.5 156.8 8.2 160 3.2 C163.2 8.2 163.8 14.5 160 19.5 Z" />
-          {/* Inner delicate central vein */}
-          <path d="M160 18.2 V8.4" strokeWidth="0.6" strokeOpacity="0.55" />
-          {/* Inner left & right petals */}
-          <path d="M159.4 19.5 C153.2 17.6 149.4 13.0 148.6 7.4 C153.8 8.8 157.0 13.4 159.4 19.5 Z" />
-          <path d="M160.6 19.5 C166.8 17.6 170.6 13.0 171.4 7.4 C166.2 8.8 163.0 13.4 160.6 19.5 Z" />
-          {/* Outer flaring left & right petals */}
-          <path d="M158.8 20.0 C150.4 19.8 143.8 17.8 139.5 13.2 C146.2 12.2 152.2 14.6 158.8 20.0 Z" />
-          <path d="M161.2 20.0 C169.6 19.8 176.2 17.8 180.5 13.2 C173.8 12.2 167.8 14.6 161.2 20.0 Z" />
-          {/* Delicate curved base flourish underneath petals */}
-          <path d="M148 21.6 Q160 24.4 172 21.6" strokeWidth="0.85" strokeOpacity="0.72" />
+          <path d="M110 20.5 C103.5 14.5 104.2 7.2 110 2.5 C115.8 7.2 116.5 14.5 110 20.5 Z" />
+          {/* Subtle inner bud petal */}
+          <path d="M110 18.5 C107.6 14.5 107.8 10.5 110 7.8 C112.2 10.5 112.4 14.5 110 18.5 Z" strokeWidth="0.75" strokeOpacity="0.65" />
+
+          {/* Inner left & right angled petals */}
+          <path d="M108.5 20.5 C100 18.2 94.8 13.0 93.2 6.8 C100.2 8.2 105.0 13.2 108.5 20.5 Z" />
+          <path d="M111.5 20.5 C120 18.2 125.2 13.0 126.8 6.8 C119.8 8.2 115.0 13.2 111.5 20.5 Z" />
+
+          {/* Outer flaring left & right petals meeting the horizontal lines */}
+          <path d="M107.2 21.0 C96.2 20.8 87.8 18.2 82.8 13.4 C91.2 12.2 99.2 15.0 107.2 21.0 Z" />
+          <path d="M112.8 21.0 C123.8 20.8 132.2 18.2 137.2 13.4 C128.8 12.2 120.8 15.0 112.8 21.0 Z" />
+
+          {/* Delicate symmetrical stem/calyx curve under the lotus */}
+          <path d="M90 23.2 Q100 26.2 110 23.8 Q120 26.2 130 23.2" strokeWidth="0.95" strokeOpacity="0.82" />
+          <circle cx="110" cy="26.4" r="1.1" fill="currentColor" fillOpacity="0.82" stroke="none" />
         </g>
       </svg>
     </div>
@@ -479,4 +480,26 @@ export function GoldenLanternIcon({ className = 'h-12 w-12' }) {
  */
 export function SwirlFlourish({ flip = false, className = 'w-20 h-10 text-[#9c7d50]/70' }) {
   return (
-    <
+    <svg
+      viewBox="0 0 110 44"
+      fill="none"
+      className={`${flip ? '-scale-x-100' : ''} ${className}`}
+      aria-hidden="true"
+    >
+      <path
+        d="M4 26 C18 26 24 8 42 12 C56 15 56 34 72 30 C84 27 88 18 104 18"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M16 32 C26 32 30 22 38 22"
+        stroke="currentColor"
+        strokeWidth="0.9"
+        strokeOpacity="0.65"
+        strokeLinecap="round"
+      />
+      <circle cx="4" cy="26" r="1.8" fill="currentColor" />
+    </svg>
+  );
+}

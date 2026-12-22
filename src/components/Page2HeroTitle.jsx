@@ -1,14 +1,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { CloudSwirl, LotusDivider } from './Motifs';
+import { CloudSwirl, HeroLotusDivider } from './Motifs';
 
 /**
- * Page 2: Hero Title Reveal (Exact match to video frame 00:04 – 00:05)
- *   - Full-width responsive edge-to-edge layout
- *   - Top Center: Sacred Om emblem (`mix-blend-multiply` melts white halo into parchment)
- *   - Top Right: Hanging brass temple bells flush right (`top-0 right-0`)
- *   - Center Typography: THE WEDDING OF / LotusDivider / Aswathy / & / Vishnu / LotusDivider
- *   - Bottom: Full-width clasped hands (`hands-close.png`) spanning smoothly edge-to-edge
+ * Page 2: Hero Title Reveal
+ *   - Keeps original Om emblem, temple bells, and clasped hands untouched
+ *   - Center Typography & two lotus divider lines matched to the reference image:
+ *       THE WEDDING OF
+ *       ── ❀ ──  (HeroLotusDivider)
+ *       Princy
+ *       &
+ *       Parthiv
+ *       ── ❀ ──  (HeroLotusDivider)
  */
 export default function Page2HeroTitle({ config, heroVisible = true, replayKey = 0 }) {
   return (
@@ -24,7 +27,7 @@ export default function Page2HeroTitle({ config, heroVisible = true, replayKey =
         <CloudSwirl className="h-16 w-40 -scale-x-100 sm:h-20 sm:w-52" />
       </div>
 
-      {/* Top Right: Hanging Antique Brass Temple Bells flush at top-0 right-0 */}
+      {/* Top Right: Hanging Antique Brass Temple Bells flush at top-0 right-0 (original asset) */}
       <motion.div
         key={`p2-bells-${replayKey}`}
         initial={{ opacity: 0, y: -24 }}
@@ -41,7 +44,7 @@ export default function Page2HeroTitle({ config, heroVisible = true, replayKey =
         </div>
       </motion.div>
 
-      {/* Top Center: Sacred Om Emblem */}
+      {/* Top Center: Sacred Om Emblem (original asset) */}
       <motion.div
         key={`p2-om-${replayKey}`}
         initial={{ opacity: 0, y: -14, scale: 0.92 }}
@@ -56,36 +59,36 @@ export default function Page2HeroTitle({ config, heroVisible = true, replayKey =
         />
       </motion.div>
 
-      {/* Center Typography: Spacious, balanced, unobstructed above clasped hands */}
+      {/* Center Typography: matched to reference image (THE WEDDING OF + two fine-line lotus dividers) */}
       <motion.div
         key={`p2-title-${replayKey}`}
         initial={{ opacity: 0, y: 20 }}
         animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 1.05, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mt-2 flex w-full max-w-[600px] flex-col items-center px-6 pb-[30dvh] text-center sm:mt-4 sm:pb-[38dvh] md:pb-[42dvh]"
+        className="relative z-20 mt-3 flex w-full max-w-[460px] flex-col items-center px-6 pb-[27dvh] text-center sm:mt-5 sm:pb-[35dvh] md:mt-6 md:pb-[39dvh]"
       >
-        <p className="font-serif text-sm font-medium uppercase tracking-[0.28em] text-[#4b3120] sm:text-base md:text-lg">
+        <p className="font-serif text-[1.08rem] font-bold uppercase leading-none tracking-[0.26em] text-[#3a1f12] sm:text-[1.28rem] sm:tracking-[0.28em] md:text-[1.45rem]">
           {config.copy.heroEyebrow}
         </p>
 
-        <LotusDivider className="my-3 w-[80%] max-w-[300px] sm:my-4 sm:max-w-[360px]" />
+        <HeroLotusDivider className="mb-5 mt-2 w-[158px] sm:mb-7 sm:mt-2.5 sm:w-[190px] md:mb-8 md:w-[215px]" />
 
-        <h1 className="script-ink px-2 font-script text-[3.8rem] leading-[1.08] sm:text-[5rem] md:text-[5.75rem]">
+        <h1 className="px-2 font-script text-[3.9rem] font-normal leading-[1.02] tracking-[0.01em] text-[#4d1f14] [text-shadow:0_1px_0_rgba(255,248,232,0.45)] sm:text-[5rem] md:text-[5.7rem]">
           {config.couple.brideFirst}
         </h1>
 
-        <span className="-my-2 font-script text-4xl text-[#8e6c3d] sm:text-5xl">
+        <span className="my-0.5 font-serif text-[1.65rem] font-medium italic leading-none text-[#4d1f14] sm:text-[2rem] md:text-[2.2rem]">
           &amp;
         </span>
 
-        <h1 className="script-ink px-2 font-script text-[3.8rem] leading-[1.08] sm:text-[5rem] md:text-[5.75rem]">
+        <h1 className="px-2 font-script text-[3.9rem] font-normal leading-[1.02] tracking-[0.01em] text-[#4d1f14] [text-shadow:0_1px_0_rgba(255,248,232,0.45)] sm:text-[5rem] md:text-[5.7rem]">
           {config.couple.groomFirst}
         </h1>
 
-        <LotusDivider className="mt-3 w-[80%] max-w-[300px] sm:mt-4 sm:max-w-[360px]" />
+        <HeroLotusDivider className="mt-5 w-[158px] sm:mt-7 sm:w-[190px] md:mt-8 md:w-[215px]" />
       </motion.div>
 
-      {/* Bottom Flush Edge-to-Edge Close-Up Hands (SOLID crisp RGBA, zero bleed-through) */}
+      {/* Bottom Flush Edge-to-Edge Close-Up Hands (original asset) */}
       <motion.div
         key={`p2-hands-${replayKey}`}
         initial={{ opacity: 0, y: 28 }}
