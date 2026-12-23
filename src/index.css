@@ -92,12 +92,12 @@
 @media (min-width: 768px) {
   .hands-top-fade {
     -webkit-mask-image:
-      linear-gradient(to bottom, transparent 0%, black 26%, black 100%),
-      linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, black 24%, black 100%),
+      linear-gradient(to right, transparent 0%, black 13%, black 87%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to bottom, transparent 0%, black 26%, black 100%),
-      linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, black 24%, black 100%),
+      linear-gradient(to right, transparent 0%, black 13%, black 87%, transparent 100%);
     mask-composite: intersect;
   }
 }
@@ -142,12 +142,53 @@
   background: rgba(92, 29, 27, 0.65);
 }
 
+/* Flowing silk-wave animation for Parvati's crimson saree during & after meetup */
+@keyframes sareeWave {
+  0% {
+    transform: rotate(-3.2deg) skewX(3.5deg) scaleY(1.03);
+  }
+  28% {
+    transform: rotate(3.4deg) skewX(-3deg) scaleY(0.985);
+  }
+  56% {
+    transform: rotate(-2.2deg) skewX(2.4deg) scaleY(1.02);
+  }
+  80% {
+    transform: rotate(1.8deg) skewX(-1.6deg) scaleY(0.992);
+  }
+  100% {
+    transform: rotate(-1.2deg) skewX(1.2deg) scaleY(1.01);
+  }
+}
+
+.animate-saree-wave {
+  animation: sareeWave 3.2s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Soft floating wave-breath for the united hands */
+@keyframes handMeetWave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(0.45deg);
+  }
+}
+
+.animate-hand-wave {
+  animation: handMeetWave 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .animate-bell-sway,
   .animate-bell-sway-slow,
   .animate-diya-glow,
-  .animate-float-gentle {
+  .animate-float-gentle,
+  .animate-saree-wave,
+  .animate-hand-wave {
     animation: none !important;
   }
 }

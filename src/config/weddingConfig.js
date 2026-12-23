@@ -119,9 +119,13 @@ export const weddingConfig = {
 
   // ── Image Asset Paths (`public/images/`) ──────────────────────────────────
   images: {
-    shivaHand: '/images/shiva-hand.png',
-    parvatiHand: '/images/parvati-hand.png',
+    shivaHand: '/images/shiva-hand-page1.png',
+    parvatiHand: '/images/parvati-hand-page1.png',
+    parvatiHandOnly: '/images/parvati-hand-only.png',
+    parvatiSareePage1: '/images/parvati-saree-page1.png',
     couple: '/images/couple-silhouette.png',
+    bridePage1: '/images/bride-page1.png',
+    groomPage1: '/images/groom-page1.png',
     handsClose: '/images/hands-close.png',
     omSymbol: '/images/om-symbol.png',
     templeBells: '/images/temple-bells.png',
